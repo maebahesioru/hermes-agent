@@ -21,3 +21,9 @@ cli:
 # - gateway.kanban.wake.guidance / gateway.model.err_once_local: 長文のため原文全文を確認してから別途翻訳する
 # - gateway.topic.default_title ("Hermes Chat") / platform.email.standalone_subject ("Hermes Agent"): 固有名詞として英語のまま
 # - cli.commands.fast.feature_* / cli.config.*_oauth 等: 機能名・サービス名として英語のまま
+# 適用結果（2026-12-28、フォーク feat/full-conditions-phase1）:
+# - gateway.kanban.wake の8件は locales/ja.yaml へ適用済み（commit "i18n(ja): translate kanban wake status strings"）。
+#   検証: ja.yaml は en とキー一致 3,436/3,436（欠落0・余分0）、ja.tui.yaml もカタログ 1,259/1,259。
+# - gateway.model.local_next_turn と cli.config.token_provider の2件は、フォークHEAD（f4d3e626a7）の
+#   en.yaml/ja.yaml のどちらにもキー自体が存在しない（メインPC稼働版＝上流の新しめの版にのみ存在）。
+#   上流追従でキーが入った時点で上記の翻訳案を適用すること。
