@@ -285,6 +285,9 @@ export const en: Translations = {
     reload: "Reload",
     suggest: "Suggest from memory",
     suggestAdded: "Added {count} candidate(s) from memory",
+  }
+  avatar: {
+    label: "Avatar",
   },
 
   cron: {

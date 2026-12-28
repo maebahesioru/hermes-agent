@@ -1267,6 +1267,7 @@ export const api = {
 
   // ── Admin: Ideas ───────────────────────────────────────────────────
   getIdeas: () => fetchJSON<IdeasResponse>("/api/ideas"),
+  getAvatar: () => fetchJSON<AvatarInfo>("/api/avatar"),
   addIdea: (body: IdeaCreate) =>
     fetchJSON<{ idea: Idea }>("/api/ideas", {
       method: "POST",
@@ -1790,6 +1791,13 @@ export interface IdeasResponse {
   categories: string[];
   statuses: Record<string, string>;
   store: string;
+}
+
+export interface AvatarInfo {
+  available: boolean;
+  animated: { kind: "video" | "gif"; url: string } | null;
+  static_url: string | null;
+  assets: { name: string; url: string }[];
 }
 
 export interface IdeaCreate {

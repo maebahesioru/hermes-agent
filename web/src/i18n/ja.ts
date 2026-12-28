@@ -245,6 +245,9 @@ export const ja: Translations = {
     reload: "再読み込み",
     suggest: "メモリから候補を出す",
     suggestAdded: "メモリから {count} 件の候補を追加しました",
+  }
+  avatar: {
+    label: "アバター",
   },
 
   cron: {

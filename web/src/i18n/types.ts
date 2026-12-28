@@ -301,7 +301,10 @@ export interface Translations {
     reload: string;
     suggest: string;
     suggestAdded: string;
-  };
+  }
+  avatar: {
+    label: string;
+  };;
 
   // ── Cron page ──
   cron: {
