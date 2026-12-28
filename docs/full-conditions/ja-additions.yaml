@@ -1,0 +1,23 @@
+# 日本語翻訳案（2026-12-28 監査で「英語のまま」を検出したキーのうち、翻訳が望ましいもの）
+# 未適用。適用先: フォークの locales/ja.yaml（解禁後）または稼働中インストールへの直接適用（要承認）。
+# 固有名詞・コマンド例・書式文字列は英語のままが正しいため対象外とした。
+gateway:
+  kanban:
+    wake:
+      block_loop_detected: "繰り返しブロックされたためトリアージへ回されました。オーケストレーション側の確認が必要です"
+      blocked: "ブロック中（要確認）"
+      changes_requested: "レビューで変更が要求されました（BLOCK）。実装は未承認です"
+      crashed: "クラッシュしました（ワーカーが終了）。ディスパッチャが再試行します"
+      gave_up: "断念しました（再試行の上限に到達）"
+      review_requested: "レビューへ引き渡されました。実装は完了しています"
+      status_default: "ステータスが変更されました"
+      timed_out: "タイムアウトしました。ディスパッチャが再試行します"
+  model:
+    local_next_turn: "次のメッセージから適用されます"
+cli:
+  config:
+    token_provider: "トークンプロバイダ"
+# 対象外として残したもの（理由）:
+# - gateway.kanban.wake.guidance / gateway.model.err_once_local: 長文のため原文全文を確認してから別途翻訳する
+# - gateway.topic.default_title ("Hermes Chat") / platform.email.standalone_subject ("Hermes Agent"): 固有名詞として英語のまま
+# - cli.commands.fast.feature_* / cli.config.*_oauth 等: 機能名・サービス名として英語のまま
