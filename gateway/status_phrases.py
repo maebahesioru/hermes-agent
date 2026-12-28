@@ -108,13 +108,50 @@ def _merge_phrase_config(catalog: dict[str, list[str]], section: Any, *, base_di
     _merge_phrase_mapping(catalog, section)
 
 
+def _parse_phrase_list(value: Any) -> list[str]:
+    """Parse an i18n comma-separated phrase list (the ``approval.inputs`` pattern)."""
+    if not isinstance(value, str):
+        return []
+    return _clean_phrase_list([part.strip() for part in value.split(",")])
+
+
+def _localized_default_catalog() -> dict[str, list[str]] | None:
+    """Built-in phrases in the active display language, or None to keep the English defaults.
+
+    The English catalog stays in ``gateway/assets/status_phrases.yaml``; other languages
+    provide their short fallback lists through the i18n keys
+    ``gateway.status_phrases.status`` / ``gateway.status_phrases.generic`` (comma-separated).
+    A language only replaces the defaults when it supplies BOTH surfaces, so a partial
+    translation never mixes languages inside one surface.
+    """
+    try:
+        from agent import i18n
+
+        lang = i18n.get_language()
+        if not lang or lang == i18n.DEFAULT_LANGUAGE:
+            return None
+        catalog: dict[str, list[str]] = {}
+        for surface in _STATUS_SURFACES:
+            key = f"gateway.status_phrases.{surface}"
+            raw = i18n.t(key, lang=lang)
+            if raw == key:  # i18n miss: t() falls back to the bare key
+                return None
+            phrases = _parse_phrase_list(raw)
+            if not phrases:
+                return None
+            catalog[surface] = phrases
+        return catalog
+    except Exception:
+        return None
+
+
 def resolve_status_phrase_catalog(user_config: Mapping[str, Any] | None,
                                   platform_key: str | None = None) -> dict[str, list[str]]:
     """Resolve built-in + user-configured generic status phrases. Order mirrors gateway display
     settings: built-ins, conventional profile-relative user files, global
     ``display.status_phrases`` (or legacy alias ``generic_status_phrases``), then
     ``display.platforms.<platform>.status_phrases``."""
-    catalog = _copy_catalog(_DEFAULT_PHRASES)
+    catalog = _copy_catalog(_localized_default_catalog() or _DEFAULT_PHRASES)
     hermes_home = get_hermes_home()
     _merge_phrase_paths(catalog, list(_CONVENTIONAL_RELATIVE_PATHS), base_dir=hermes_home)
     display = (user_config or {}).get("display") if isinstance(user_config, Mapping) else None

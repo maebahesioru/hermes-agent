@@ -45,6 +45,9 @@ approval:
     second_other: "{count} seconds"
 
 gateway:
+  status_phrases:
+    status: "still on it, still working through it, waiting for the result"
+    generic: "on it, one sec, checking that now"
   approval_expired: "⚠️ Approval expired (agent is no longer waiting). Ask the agent to try again."
   draining: "⏳ Draining {count} active agent(s) before restart..."
   goal_cleared: "✓ Goal cleared."

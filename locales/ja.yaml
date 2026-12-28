@@ -42,6 +42,9 @@ approval:
     second_one: "{count} 秒"
     second_other: "{count} 秒"
 gateway:
+  status_phrases:
+    status: "まだ対応中です, まだ処理しています, 結果を待っています, まだ確認中です, もう少しお待ちください"
+    generic: "対応します, 少々お待ちください, 今確認しています"
   approval_expired: "⚠️ 承認の有効期限が切れました（エージェントはもう待機していません）。エージェントに再試行を依頼してください。"
   draining: "⏳ 再起動前に {count} 個のアクティブエージェントの終了を待っています..."
   goal_cleared: "✓ 目標をクリアしました。"
