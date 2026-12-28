@@ -98,6 +98,7 @@ export interface Translations {
       config: string;
       cron: string;
       documentation: string;
+      ideas: string;
       keys: string;
       logs: string;
       models: string;
@@ -282,6 +283,24 @@ export interface Translations {
     component: string;
     lines: string;
     noLogLines: string;
+  };
+
+  // ── Ideas page ──
+  ideas: {
+    title: string;
+    subtitle: string;
+    addTitle: string;
+    addTitlePlaceholder: string;
+    addReason: string;
+    addReasonPlaceholder: string;
+    addCategory: string;
+    addButton: string;
+    added: string;
+    allStatuses: string;
+    empty: string;
+    reload: string;
+    suggest: string;
+    suggestAdded: string;
   };
 
   // ── Cron page ──

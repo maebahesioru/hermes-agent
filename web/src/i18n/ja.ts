@@ -72,6 +72,7 @@ export const ja: Translations = {
       config: "設定",
       cron: "Cron",
       documentation: "ドキュメント",
+      ideas: "アイデア",
       keys: "キー",
       logs: "ログ",
       models: "モデル",
@@ -226,6 +227,24 @@ export const ja: Translations = {
     component: "コンポーネント",
     lines: "行数",
     noLogLines: "ログ行が見つかりません",
+  },
+
+  ideas: {
+    title: "アイデア",
+    subtitle:
+      "まだやってないこと、面白そうなこと、将来役立ちそうなこと。単体 WebUI のアイデア欄と同じストアファイルを共有します。",
+    addTitle: "タイトル",
+    addTitlePlaceholder: "新しいアイデア",
+    addReason: "理由",
+    addReasonPlaceholder: "なぜやる価値がある？",
+    addCategory: "カテゴリ",
+    addButton: "追加する",
+    added: "アイデアを追加しました",
+    allStatuses: "すべて",
+    empty: "まだアイデアがありません。",
+    reload: "再読み込み",
+    suggest: "メモリから候補を出す",
+    suggestAdded: "メモリから {count} 件の候補を追加しました",
   },
 
   cron: {

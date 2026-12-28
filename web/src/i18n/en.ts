@@ -79,6 +79,7 @@ export const en: Translations = {
       config: "Config",
       cron: "Cron",
       documentation: "Documentation",
+      ideas: "Ideas",
       keys: "Keys",
       logs: "Logs",
       models: "Models",
@@ -266,6 +267,24 @@ export const en: Translations = {
     component: "Component",
     lines: "Lines",
     noLogLines: "No log lines found",
+  },
+
+  ideas: {
+    title: "Ideas",
+    subtitle:
+      "Things not done yet, things that look fun, and things that may be useful later. Shares one store file with the standalone WebUI ideas board.",
+    addTitle: "Title",
+    addTitlePlaceholder: "A new idea",
+    addReason: "Reason",
+    addReasonPlaceholder: "Why is this worth doing?",
+    addCategory: "Category",
+    addButton: "Add idea",
+    added: "Idea added",
+    allStatuses: "All",
+    empty: "No ideas here yet.",
+    reload: "Reload",
+    suggest: "Suggest from memory",
+    suggestAdded: "Added {count} candidate(s) from memory",
   },
 
   cron: {

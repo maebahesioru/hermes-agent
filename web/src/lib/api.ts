@@ -117,6 +117,7 @@ const PROFILE_SCOPED_PREFIXES = [
   "/api/memory",
   "/api/curator",
   "/api/webhooks",
+  "/api/ideas",
   "/api/ops",
   "/api/logs",
   "/api/portal",
@@ -1264,6 +1265,25 @@ export const api = {
       },
     ),
 
+  // ── Admin: Ideas ───────────────────────────────────────────────────
+  getIdeas: () => fetchJSON<IdeasResponse>("/api/ideas"),
+  addIdea: (body: IdeaCreate) =>
+    fetchJSON<{ idea: Idea }>("/api/ideas", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    }),
+  setIdeaStatus: (id: string, status: string) =>
+    fetchJSON<{ idea: Idea }>("/api/ideas/status", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id, status }),
+    }),
+  suggestIdeas: () =>
+    fetchJSON<{ added: Idea[]; added_count: number }>("/api/ideas/suggest", {
+      method: "POST",
+    }),
+
   // ── Admin: Credential pool ──────────────────────────────────────────
   getCredentialPool: () =>
     fetchJSON<{ providers: CredentialPoolProvider[] }>("/api/credentials/pool"),
@@ -1752,6 +1772,31 @@ export interface WebhookRoute {
   url: string;
   secret_set: boolean;
   enabled: boolean;
+}
+
+export interface Idea {
+  id: string;
+  title: string;
+  reason: string;
+  category: string;
+  status: string;
+  source: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface IdeasResponse {
+  ideas: Idea[];
+  categories: string[];
+  statuses: Record<string, string>;
+  store: string;
+}
+
+export interface IdeaCreate {
+  title: string;
+  reason: string;
+  category?: string;
+  source?: string;
 }
 
 export interface WebhooksResponse {
