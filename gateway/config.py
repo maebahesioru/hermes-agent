@@ -603,6 +603,12 @@ class GatewayConfig:
     group_sessions_per_user: bool = True  # Isolate group sessions per participant when user IDs exist
     thread_sessions_per_user: bool = False  # False = threads shared across participants
     max_concurrent_sessions: Optional[int] = None  # Positive int caps simultaneous active sessions
+    # Same-session parallel turn lanes (full-conditions §1): when enabled, messages queued during
+    # a busy window may execute concurrently in up to ``parallel_turns_max_lanes`` lanes against a
+    # shared context snapshot, with results committed to the transcript in submission order.
+    # Default OFF — the serial drain stays the behaviour unless the operator opts in.
+    parallel_turns_enabled: bool = False
+    parallel_turns_max_lanes: int = 2
     # The default profile's gateway serves every profile on the host (profiles stamped into session
     # keys, per-profile adapters/credentials). On by default (DEFAULT_CONFIG), but UNSET here is
     # ``None``: a request the gateway settles at boot, not a verdict. ``hermes_cli.gateway_multiplex_mode
@@ -648,6 +654,7 @@ class GatewayConfig:
         "write_sessions_json", "always_log_local", "filter_silence_narration", "stt_enabled",
         "stt_echo_transcripts", "group_sessions_per_user", "thread_sessions_per_user",
         "max_concurrent_sessions", "multiplex_profiles",
+        "parallel_turns_enabled", "parallel_turns_max_lanes",
         "on_all_adapters_down",
         "room_link_url", "systemd_watchdog_seconds", "loop_watchdog",
         "loop_watchdog_probe_interval_s", "loop_watchdog_probe_timeout_s",
@@ -785,6 +792,18 @@ class GatewayConfig:
             pick("max_concurrent_sessions"), key_label("max_concurrent_sessions")
         )
 
+        # gateway.parallel_turns: {enabled: bool, max_lanes: int} — flat keys also accepted.
+        _pt_raw = pick("parallel_turns")
+        _pt = _coerce_dict(_pt_raw) if _pt_raw is not None else {}
+        parallel_turns_enabled = _coerce_bool(
+            _pt.get("enabled", data.get("parallel_turns_enabled")), False
+        )
+        try:
+            parallel_turns_max_lanes = int(_pt.get("max_lanes", data.get("parallel_turns_max_lanes", 2)))
+        except (TypeError, ValueError):
+            parallel_turns_max_lanes = 2
+        parallel_turns_max_lanes = max(1, min(parallel_turns_max_lanes, 8))
+
         try:
             session_store_max_age_days = max(int(data.get("session_store_max_age_days", 90)), 0)
         except (TypeError, ValueError):
@@ -809,6 +828,8 @@ class GatewayConfig:
             loop_watchdog_max_strikes=max_strikes,
             on_all_adapters_down=on_all_adapters_down,
             max_concurrent_sessions=max_concurrent_sessions,
+            parallel_turns_enabled=parallel_turns_enabled,
+            parallel_turns_max_lanes=parallel_turns_max_lanes,
             unauthorized_dm_behavior=_normalize_choice(data.get("unauthorized_dm_behavior"), UNAUTHORIZED_DM_BEHAVIORS, "pair"),
             unauthorized_dm_decline_message=str(data.get("unauthorized_dm_decline_message") or "").strip(),
             streaming=StreamingConfig.from_dict(data.get("streaming", {})),

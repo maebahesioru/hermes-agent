@@ -97,6 +97,17 @@ class GatewayBusySessionMixin:
         mode = busy_input_mode or self._busy_input_mode
         return self._restart_requested and mode in {"queue", "steer"}
 
+    def _parallel_turns_settings(self):
+        """Resolved ``gateway.parallel_turns`` settings for this runner (full-conditions §1).
+
+        Disabled by default; when enabled, the busy-window drain may hand queued
+        follow-ups to a ``gateway.parallel_lanes.SessionLaneScheduler`` so they run
+        concurrently against a shared snapshot with ordered pair commits.
+        """
+        from gateway.parallel_lanes import resolve_parallel_turns
+
+        return resolve_parallel_turns(getattr(self, "config", None))
+
     def _overflow_queue(self, session_key: str):
         """The session's FIFO overflow list, or None when no session state exists yet."""
         state = self._peek_session_state(session_key)
